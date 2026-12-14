@@ -1,7 +1,13 @@
+
 {
-  "developerName": "Your Name",
-  "email": "your-email@gmail.com",
+  "developerName": "Hassan Raza",
+  "email": "aflowaitoll@gmail.com",
   "apps": [
-    { "name": "Color Sort Mania", "playUrl": "" }
+    {
+      "name": "SHERU BHAI - THE BILLIONAIRE",
+      "description": "Build your empire, explore a massive city, buy luxury properties, drive vehicles and become a billionaire.",
+      "apkUrl": "",
+      "playUrl": ""
+    }
   ]
 }
