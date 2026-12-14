@@ -1,9 +1,80 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Games</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
-<h1 id="dev">Games</h1><p class="muted">Free, fun puzzle games for Android.</p><div id="apps"></div>
-<footer class="muted"><a href="privacy.html">Privacy Policy</a> · Contact: <span id="mail"></span></footer></div>
-<script>
-fetch('site.json').then(r=>r.json()).then(s=>{document.getElementById('dev').textContent=s.developerName+' Games';document.title=s.developerName+' Games';
-document.getElementById('mail').textContent=s.email;document.getElementById('apps').innerHTML=s.apps.map(a=>`<div class="card"><h2>${a.name}</h2>`+
-(a.playUrl?`<a class="btn" href="${a.playUrl}">Get it on Google Play</a>`:`<p class="muted">Coming soon on Google Play</p>`)+`</div>`).join('')});
-</script></body></html>
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0E1330">
+  <meta name="description" content="Play SHERU BHAI - THE BILLIONAIRE. Build your empire, explore the city and become a billionaire.">
+  <title>SHERU BHAI - THE BILLIONAIRE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <h1 id="dev">SHERU BHAI</h1>
+
+    <p class="muted">
+      THE BILLIONAIRE — Build Your Empire. Rule The City.
+    </p>
+
+    <div id="apps"></div>
+
+    <footer class="muted">
+      <a href="privacy.html">Privacy Policy</a>
+      · Contact: <span id="mail"></span>
+    </footer>
+  </div>
+
+  <script>
+    fetch('site.json')
+      .then(response => {
+        if (!response.ok) throw new Error('Unable to load game information');
+        return response.json();
+      })
+      .then(site => {
+        document.getElementById('dev').textContent =
+          site.developerName + ' Games';
+
+        document.getElementById('mail').textContent = site.email;
+
+        const apps = document.getElementById('apps');
+
+        site.apps.forEach(game => {
+          const card = document.createElement('div');
+          card.className = 'card';
+
+          const heading = document.createElement('h2');
+          heading.textContent = game.name;
+          card.appendChild(heading);
+
+          const description = document.createElement('p');
+          description.className = 'muted';
+          description.textContent = game.description || '';
+          card.appendChild(description);
+
+          if (game.apkUrl) {
+            const apkButton = document.createElement('a');
+            apkButton.className = 'btn';
+            apkButton.href = game.apkUrl;
+            apkButton.textContent = 'Download APK';
+            card.appendChild(apkButton);
+          }
+
+          if (game.playUrl) {
+            const playButton = document.createElement('a');
+            playButton.className = 'btn';
+            playButton.href = game.playUrl;
+            playButton.textContent = 'Google Play';
+            card.appendChild(playButton);
+          }
+
+          apps.appendChild(card);
+        });
+      })
+      .catch(() => {
+        document.getElementById('apps').textContent =
+          'Game information is currently unavailable.';
+      });
+  </script>
+</body>
+</html>
