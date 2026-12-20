@@ -1,88 +1,62 @@
 
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0E1330">
-  <meta name="description" content="Play SHERU BHAI - THE BILLIONAIRE. Build your empire, explore the city and become a billionaire.">
-  <title>SHERU BHAI - THE BILLIONAIRE</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="wrap">
-    <h1 id="dev">SHERU BHAI</h1>
 
-    <p class="muted">
-      THE BILLIONAIRE — Build Your Empire. Rule The City.
-    </p>
+\<!doctype html>
 
-    <div id="apps"></div>
+\<html lang="en"> \<head>   \<meta charset="utf-8">   \<meta name="viewport" content="width=device-width,initial-scale=1">   \<meta name="theme-color" content="#080808">   \<meta name="description" content="Play SHERU BHAI - THE BILLIONAIRE. Build your empire, explore the city and become a billionaire.">   \<title>SHERU BHAI - THE BILLIONAIRE\</title>   \<link rel="stylesheet" href="style.css">
+
+&#x20; \<style>     body {       background: #080808;       color: #fff;     }      .hero-title {       text-align: center;       color: #f5bd45;       font-size: clamp(28px, 5vw, 46px);       font-weight: 900;       margin: 24px 0 8px;     }      .hero-subtitle {       text-align: center;       color: #ddd;       margin-bottom: 20px;     }      .hero-banner {       display: block;       width: 100%;       height: auto;       border-radius: 14px;       margin: 20px auto;       box-shadow: 0 8px 30px rgba(255, 180, 0, .18);     }      .features {       display: grid;       grid-template-columns: repeat(2, minmax(0, 1fr));       gap: 12px;       margin: 20px 0;     }      .feature {       background: #171717;       border: 1px solid #59431c;       border-radius: 10px;       padding: 18px 10px;       text-align: center;       color: #f5bd45;       font-weight: bold;     }      .install-note {       color: #ccc;       line-height: 1.8;     }      .section-heading {       color: #f5bd45;     }      @media (max-width: 480px) {       .hero-banner {         border-radius: 8px;       }     }   \</style>
+
+\</head>
+
+\<body>   \<div class="wrap">
+
+```
+<h1 id="dev" class="hero-title">SHERU BHAI</h1>
+
+<p class="hero-subtitle">
+  THE BILLIONAIRE — Build Your Empire. Rule The City.
+</p>
+
+<img
+  src="sheru-banner.png"
+  alt="SHERU BHAI - THE BILLIONAIRE game banner"
+  class="hero-banner"
+>
+
+<div id="apps"></div>
+
 <section class="card">
-  <h2>How to Install SHERU BHAI</h2>
-  <p>1. Tap the Download APK button above.</p>
-  <p>2. Wait for the APK to download.</p>
-  <p>3. Open the downloaded APK file.</p>
-  <p>4. If Android asks, allow installation from this source after checking the file.</p>
-  <p>5. Tap Install and enjoy the game!</p>
-  <p><strong>Note:</strong> This game is currently distributed directly as an Android APK.</p>
-</section>
-    <footer class="muted">
-      <a href="privacy.html">Privacy Policy</a>
-      · Contact: <span id="mail"></span>
-    </footer>
+  <h2 class="section-heading">Explore the Billionaire World</h2>
+
+  <div class="features">
+    <div class="feature">🌆 Open World</div>
+    <div class="feature">🏎️ Luxury Cars</div>
+    <div class="feature">🎯 Exciting Missions</div>
+    <div class="feature">🏦 Business Empire</div>
   </div>
+</section>
 
-  <script>
-    fetch('site.json')
-      .then(response => {
-        if (!response.ok) throw new Error('Unable to load game information');
-        return response.json();
-      })
-      .then(site => {
-        document.getElementById('dev').textContent =
-          site.developerName + ' Games';
+<section class="card">
+  <h2 class="section-heading">How to Install SHERU BHAI</h2>
 
-        document.getElementById('mail').textContent = site.email;
+  <div class="install-note">
+    <p>1. Tap the Download APK button above.</p>
+    <p>2. Wait for the APK to download.</p>
+    <p>3. Open the downloaded APK file.</p>
+    <p>4. Only allow installation if you trust the source and file.</p>
+    <p>5. Follow Android's installation instructions.</p>
+    <p><strong>Note:</strong> This game is currently distributed directly as an Android APK.</p>
+  </div>
+</section>
 
-        const apps = document.getElementById('apps');
+<footer class="muted">
+  <a href="privacy.html">Privacy Policy</a>
+  · Contact: <span id="mail"></span>
+</footer>
+```
 
-        site.apps.forEach(game => {
-          const card = document.createElement('div');
-          card.className = 'card';
+&#x20; \</div>
 
-          const heading = document.createElement('h2');
-          heading.textContent = game.name;
-          card.appendChild(heading);
+&#x20; \<script>     fetch('site.json')       .then(response => {         if (!response.ok) throw new Error('Unable to load game information');         return response.json();       })       .then(site => {         document.getElementById('dev').textContent =           site.developerName + ' Games';          document.getElementById('mail').textContent = site.email;          const apps = document.getElementById('apps');          site.apps.forEach(game => {           const card = document.createElement('div');           card.className = 'card';            const heading = document.createElement('h2');           heading.textContent = game.name;           card.appendChild(heading);            const description = document.createElement('p');           description.className = 'muted';           description.textContent = game.description || '';           card.appendChild(description);            if (game.apkUrl) {             const apkButton = document.createElement('a');             apkButton.className = 'btn';             apkButton.href = game.apkUrl;             apkButton.textContent = 'DOWNLOAD GAME';             card.appendChild(apkButton);           }            if (game.playUrl) {             const playButton = document.createElement('a');             playButton.className = 'btn';             playButton.href = game.playUrl;             playButton.textContent = 'Google Play';             card.appendChild(playButton);           }            apps.appendChild(card);         });       })       .catch(() => {         document.getElementById('apps').textContent =           'Game information is currently unavailable.';       });   \</script>
 
-          const description = document.createElement('p');
-          description.className = 'muted';
-          description.textContent = game.description || '';
-          card.appendChild(description);
-
-          if (game.apkUrl) {
-            const apkButton = document.createElement('a');
-            apkButton.className = 'btn';
-            apkButton.href = game.apkUrl;
-            apkButton.textContent = 'Download APK';
-            card.appendChild(apkButton);
-          }
-
-          if (game.playUrl) {
-            const playButton = document.createElement('a');
-            playButton.className = 'btn';
-            playButton.href = game.playUrl;
-            playButton.textContent = 'Google Play';
-            card.appendChild(playButton);
-          }
-
-          apps.appendChild(card);
-        });
-      })
-      .catch(() => {
-        document.getElementById('apps').textContent =
-          'Game information is currently unavailable.';
-      });
-  </script>
-</body>
-</html>
+\</body> \</html>
